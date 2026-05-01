@@ -1,0 +1,77 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "directional-window-resize",
+  "title": "Directional Window Resize",
+  "description": "Grow or shrink the focused window from a single edge — left or right — without moving the opposite edge. Designed for ultrawide monitors.",
+  "icon": "extension-icon.png",
+  "author": "dejuknow",
+  "platforms": ["macOS"],
+  "categories": ["System", "Productivity"],
+  "license": "MIT",
+  "keywords": ["window", "resize", "ultrawide", "bento", "tiling", "edge"],
+  "commands": [
+    {
+      "name": "extend-left",
+      "title": "Extend Left Edge",
+      "description": "Grow the focused window leftward (right edge stays put)",
+      "mode": "no-view"
+    },
+    {
+      "name": "extend-right",
+      "title": "Extend Right Edge",
+      "description": "Grow the focused window rightward (left edge stays put)",
+      "mode": "no-view"
+    },
+    {
+      "name": "retract-left",
+      "title": "Retract Left Edge",
+      "description": "Shrink the focused window from the left (right edge stays put)",
+      "mode": "no-view"
+    },
+    {
+      "name": "retract-right",
+      "title": "Retract Right Edge",
+      "description": "Shrink the focused window from the right (left edge stays put)",
+      "mode": "no-view"
+    }
+  ],
+  "preferences": [
+    {
+      "name": "stepSize",
+      "type": "textfield",
+      "required": false,
+      "title": "Step Size (pixels)",
+      "description": "How many pixels to grow or shrink per invocation",
+      "default": "100",
+      "placeholder": "100"
+    },
+    {
+      "name": "minWidth",
+      "type": "textfield",
+      "required": false,
+      "title": "Minimum Width (pixels)",
+      "description": "Stop shrinking when the window reaches this width",
+      "default": "200",
+      "placeholder": "200"
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^1.94.0",
+    "@raycast/utils": "^1.10.1"
+  },
+  "devDependencies": {
+    "@raycast/eslint-config": "^1.0.6",
+    "@types/node": "^22.13.10",
+    "@types/react": "^19.0.10",
+    "eslint": "^8.51.0",
+    "prettier": "^3.0.3",
+    "typescript": "^5.2.2"
+  },
+  "scripts": {
+    "build": "ray build -e dist",
+    "dev": "ray develop",
+    "fix-lint": "ray lint --fix",
+    "lint": "ray lint",
+    "publish": "npx @raycast/api@latest publish"
+  }
+}
